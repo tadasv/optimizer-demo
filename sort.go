@@ -32,6 +32,26 @@ func quick3way(a []string, lo, hi, d int) {
 	if hi <= lo {
 		return
 	}
+
+	// Skip common prefix
+	for {
+		c := charAt(a[lo], d)
+		if c == -1 {
+			return
+		}
+		match := true
+		for i := lo + 1; i <= hi; i++ {
+			if charAt(a[i], d) != c {
+				match = false
+				break
+			}
+		}
+		if !match {
+			break
+		}
+		d++
+	}
+
 	if hi-lo <= 15 {
 		insertionSort(a, lo, hi, d)
 		return
