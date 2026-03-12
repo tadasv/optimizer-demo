@@ -58,7 +58,7 @@ func quick3way(a []string, lo, hi, d int) {
 	}
 
 	lt, gt := lo, hi
-	v := charAt(a[lo], d)
+	mid := lo + (hi-lo)/2; a[lo], a[mid] = a[mid], a[lo]; v := charAt(a[lo], d)
 	i := lo + 1
 	for i <= gt {
 		t := charAt(a[i], d)
