@@ -1,0 +1,18 @@
+commit	ns_op	status	description
+c19371b	1369870	keep	baseline bubble sort
+44e71fd	29597	keep	sort.Strings
+461a589	29673	discard	slices.Sort
+e7903bf	38843	discard	handwritten quicksort
+dfe77a5	93046	discard	radix sort from 0
+51caded	19151	keep	3-way radix quicksort
+8ae1fa8	18119	keep	3-way radix quicksort + insertion sort
+8520fd6	18173	discard	threshold 20
+889aa77	18155	discard	threshold 10
+a639303	22992	discard	3-way + sort.Strings
+afa2508	23526	discard	simplified less
+4bb74cf	15743	keep	skip common prefix
+2fce448	16389	discard	threshold 30 + skip prefix
+4a9722e	13195	keep	middle pivot
+7184ea1	13195	discard	threshold 10 + middle pivot
+1401278	15265	discard	Bentley-McIlroy 3-way partition
+09fcdd0	13126	keep	median-of-three pivot
