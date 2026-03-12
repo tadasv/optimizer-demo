@@ -57,8 +57,21 @@ func quick3way(a []string, lo, hi, d int) {
 		return
 	}
 
+	// Median-of-three pivot selection
+	m := lo + (hi-lo)/2
+	if charAt(a[lo], d) > charAt(a[m], d) {
+		a[lo], a[m] = a[m], a[lo]
+	}
+	if charAt(a[lo], d) > charAt(a[hi], d) {
+		a[lo], a[hi] = a[hi], a[lo]
+	}
+	if charAt(a[m], d) > charAt(a[hi], d) {
+		a[m], a[hi] = a[hi], a[m]
+	}
+	a[lo], a[m] = a[m], a[lo]
+	v := charAt(a[lo], d)
+
 	lt, gt := lo, hi
-	mid := lo + (hi-lo)/2; a[lo], a[mid] = a[mid], a[lo]; v := charAt(a[lo], d)
 	i := lo + 1
 	for i <= gt {
 		t := charAt(a[i], d)
