@@ -8,8 +8,32 @@ func Sort(input []string) []string {
 	return input
 }
 
+func insertionSort(a []string, lo, hi, d int) {
+	for i := lo; i <= hi; i++ {
+		for j := i; j > lo && less(a[j], a[j-1], d); j-- {
+			a[j], a[j-1] = a[j-1], a[j]
+		}
+	}
+}
+
+func less(v, w string, d int) bool {
+	for i := d; i < len(v) && i < len(w); i++ {
+		if v[i] < w[i] {
+			return true
+		}
+		if v[i] > w[i] {
+			return false
+		}
+	}
+	return len(v) < len(w)
+}
+
 func quick3way(a []string, lo, hi, d int) {
 	if hi <= lo {
+		return
+	}
+	if hi-lo <= 15 {
+		insertionSort(a, lo, hi, d)
 		return
 	}
 
@@ -30,7 +54,6 @@ func quick3way(a []string, lo, hi, d int) {
 		}
 	}
 
-	// a[lo..lt-1] < v = a[lt..gt] < a[gt+1..hi]
 	quick3way(a, lo, lt-1, d)
 	if v >= 0 {
 		quick3way(a, lt, gt, d+1)
